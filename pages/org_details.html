@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Details | {{ org.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body style="background-color: #121212; color: white; font-family: sans-serif;">
+    <div class="dashboard-container" style="max-width: 600px; margin: 50px auto; padding: 20px;">
+        <a href="/public" style="color: #4CAF50; text-decoration: none;">← Back to Board</a>
+        
+        <h1 style="color: #4CAF50; margin-top: 20px;">{{ org.name }}</h1>
+        <p style="color: #888; font-size: 1.1rem;">{{ org.type }}</p>
+        
+        <div class="card" style="background: #1e1e1e; padding: 25px; border-radius: 12px; border: 1px solid #333; line-height: 1.6;">
+            <p><strong>📍 Address:</strong><br> {{ org.address }}</p>
+            <p><strong>👥 Served:</strong><br> {{ org.population_served }}</p>
+            <p><strong>✉️ Email:</strong><br> <a href="mailto:{{ org.contact_email }}" style="color: #4CAF50;">{{ org.contact_email }}</a></p>
+            <p><strong>📞 Phone:</strong><br> {{ org.contact_phone }}</p>
+        </div>
+    </div>
+</body>
+</html>

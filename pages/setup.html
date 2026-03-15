@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <style>
+        .setup-container { max-width: 800px; margin: 50px auto; padding: 20px; }
+        .save-btn { background: #4CAF50; color: white; padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 20px; }
+        select { width: 100%; padding: 10px; background: #333; color: white; border: 1px solid #444; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <div style="color: #888; font-size: 0.9rem; margin-bottom: 10px;">
+            User: <strong>{{ username }}</strong> | <strong>{{ organization }}</strong>
+        </div>
+        <h1>Update Your Status</h1>
+        <form action="/update_status" method="post">
+            <div class="dashboard-grid" style="display: flex; flex-wrap: wrap; gap: 15px;">
+                {% for cat in categories %}
+                    {% set icons = {'Food':'🥫','Clothing':'🧥','Hygiene':'🧴','Bedding':'🛏️','Water':'💧'} %}
+                    <div class="card" style="flex: 1; min-width: 150px;">
+                        <div class="card-title"><span>{{ icons.get(cat, '📦') }}</span> {{ cat }}</div>
+                        {% set current_val = current_map.get(cat, 'none') %}
+                        <select name="{{ cat }}">
+                            <option value="none" {{ 'selected' if current_val == 'none' }}>Not Set</option>
+                            <option value="green" {{ 'selected' if current_val == 'green' }}>Overstocked</option>
+                            <option value="yellow" {{ 'selected' if current_val == 'yellow' }}>Running Low</option>
+                            <option value="red" {{ 'selected' if current_val == 'red' }}>Urgent Need</option>
+                        </select>
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+        <div style="text-align: center; margin-top: 20px;"><a href="/dashboard" style="color: #888; text-decoration: none;">← Cancel</a></div>
+    </div>
+</body>
+</html>

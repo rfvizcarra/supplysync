@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Supply Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="color: #4CAF50; font-size: 2.5rem; margin-bottom: 5px;">Live Community Supply Board</h1>
+            <p style="color: #888;">Click an organization name to see contact details.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px; font-size: 0.8rem;">
+                <span><span style="color: #ff4d4d;">●</span> URGENT NEED</span>
+                <span><span style="color: #ffcc00;">●</span> RUNNING LOW</span>
+                <span><span style="color: #2eb82e;">●</span> OVERSTOCKED</span>
+            </div>
+        </div>
+
+        {% for user in users %}
+        <div class="org-row">
+            <h2 style="margin: 0;">
+                <a href="/organization/{{ user.organization }}" style="color: #4CAF50; text-decoration: none; border-bottom: 1px dashed #4CAF50;">
+                    {{ user.organization if user.organization else user.username }}
+                </a>
+            </h2>
+            <div class="dashboard-grid">
+                {% for cat in categories %}
+                    {% set icons = {'Food':'🥫','Clothing':'🧥','Hygiene':'🧴','Bedding':'🛏️','Water':'💧'} %}
+                    {% set level = status_map.get((user.username, cat), 'none') %}
+                    <div class="card status-{{ level }}">
+                        <div class="card-title"><span>{{ icons.get(cat, '📦') }}</span> {{ cat }}</div>
+                        <div class="dot"></div>
+                        <div class="status-text">
+                            {% if level == 'green' %} OVERSTOCKED
+                            {% elif level == 'yellow' %} RUNNING LOW
+                            {% elif level == 'red' %} URGENT NEED
+                            {% else %} NOT SET {% endif %}
+                        </div>
+                        {% set last_time = time_map.get((user.username, cat)) %}
+                        {% if last_time %}
+                        <div style="font-size: 0.7rem; color: #555; margin-top: 10px; border-top: 1px solid #333; padding-top: 5px;">
+                            Updated: {{ last_time }}
+                        </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div> 
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - Hack4Change</title>
+    <style>
+        body { font-family: sans-serif; background-color: #121212; color: white; text-align: center; padding-top: 50px; }
+        .box { background: #1e1e1e; padding: 40px; display: inline-block; border-radius: 10px; border: 1px solid #333; width: 300px; }
+        input, select { display: block; width: 100%; margin: 15px 0; padding: 10px; background: #2b2b2b; color: white; border: 1px solid #444; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>New User Signup</h2>
+        <form action="/register" method="post">
+            <input type="text" name="username" placeholder="Choose Username" required>
+            <input type="password" name="password" placeholder="Choose Password" required>
+            
+            <label style="font-size: 0.8em; color: #aaa;">Select Your Organization:</label>
+            <select name="organization" required>
+                <option value="" disabled selected>Choose your organization...</option>
+                <option value="House of Nazareth">House of Nazareth</option>
+                <option value="Harvest House Atlantic">Harvest House Atlantic</option>
+                <option value="Crossroads for Women">Crossroads for Women</option>
+                <option value="YWCA Moncton">YWCA Moncton</option>
+                <option value="The Humanity Project">The Humanity Project</option>
+            </select>
+            
+            <button type="submit">Create Account</button>
+        </form>
+    </div>
+</body>
+</html>
